@@ -1,0 +1,33 @@
+ManifestFileVersion: 0
+UnityVersion: 7000.0.0a12
+CRC: 3433910825
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: e5b59752a010a67f3a3f724ca0150742
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: ecc91c1bf8eb619bf55ce1f4bf05d543
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 828cdbafbd95fac02335c3192da21ad8
+HashAppended: 0
+ClassTypes:
+- Class: 1
+  Script: {instanceID: 0}
+- Class: 4
+  Script: {instanceID: 0}
+- Class: 21
+  Script: {instanceID: 0}
+- Class: 23
+  Script: {instanceID: 0}
+- Class: 33
+  Script: {instanceID: 0}
+- Class: 43
+  Script: {instanceID: 0}
+- Class: 48
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/BelowTheSunlitReef/Kits/Reef/L01.fbx
+Dependencies: []
