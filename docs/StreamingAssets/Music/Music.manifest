@@ -1,0 +1,24 @@
+ManifestFileVersion: 0
+UnityVersion: 7000.0.0a12
+CRC: 4091049348
+HashAppended: 0
+AssetBundleManifest:
+  AssetBundleInfos:
+    Info_0:
+      Name: music_deepfieldtransmission
+      Dependencies: {}
+    Info_1:
+      Name: music_deeppressure
+      Dependencies: {}
+    Info_2:
+      Name: music_lanterntide
+      Dependencies: {}
+    Info_3:
+      Name: music_pressurefalls
+      Dependencies: {}
+    Info_4:
+      Name: music_thedescent
+      Dependencies: {}
+    Info_5:
+      Name: music_undertow
+      Dependencies: {}

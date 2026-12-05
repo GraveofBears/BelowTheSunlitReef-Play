@@ -27,6 +27,47 @@
       <div id="warning"></div>
     </div>
     <script>
+      // The game's shaders, built ahead. A browser builds a shader the first time a page uses it, on the page's one thread,
+      // and the game waits for each: on a first visit that was about 13 s of the loading screen (2026-12-05). Here the
+      // browser builds the same programs all at once in the background while the files download, and it keeps what it
+      // built, so the game finds them ready. Build/shaders.json is written after a web build by tools/bridge/webshaders.py.
+      // Only where the browser can build without holding up the page (KHR_parallel_shader_compile); a missing or older
+      // file only means the game builds its shaders itself, as it always did.
+      (async () => {
+        try {
+          const list = await (await fetch("Build/shaders.json")).json();
+          const gl = document.createElement("canvas").getContext("webgl2", { powerPreference: list.powerPreference || "high-performance" });
+          const par = gl && gl.getExtension("KHR_parallel_shader_compile");
+          if (!par || !list.extensions) return;
+          // exactly the extensions the game's context turns on: a browser files a built program under those too (with
+          // every extension on, the game never found one of these again)
+          for (const e of list.extensions) gl.getExtension(e);
+          const make = p => {
+            const pr = gl.createProgram();
+            for (const [type, src] of [[gl.VERTEX_SHADER, p.vs], [gl.FRAGMENT_SHADER, p.fs]]) {
+              const sh = gl.createShader(type); gl.shaderSource(sh, src); gl.compileShader(sh); gl.attachShader(pr, sh);
+            }
+            for (const [i, name] of p.binds) gl.bindAttribLocation(pr, i, name);
+            gl.linkProgram(pr);
+            return pr;
+          };
+          // The longest first (a shader takes as long to build as it is long), a few at a time: all of them at once kept
+          // every core busy, and a shader the game asked for meanwhile waited behind them (on a fast connection the
+          // game starts before this is done). Asking whether one is done never waits for it.
+          const todo = list.programs.slice().sort((a, b) => (b.vs.length + b.fs.length) - (a.vs.length + a.fs.length));
+          const most = Math.max(2, Math.min(6, Math.floor((navigator.hardwareConcurrency || 4) / 2)));
+          const busy = [];
+          const t0 = performance.now();
+          while ((todo.length || busy.length) && performance.now() - t0 < 180000) {
+            while (todo.length && busy.length < most) busy.push(make(todo.shift()));
+            await new Promise(r => setTimeout(r, 30));
+            for (let k = busy.length - 1; k >= 0; k--) if (gl.getProgramParameter(busy[k], par.COMPLETION_STATUS_KHR)) busy.splice(k, 1);
+          }
+          console.log("[SHADERS] " + list.programs.length + " built ahead, " + most + " at a time, done " + Math.round(performance.now()) + " ms after the page opened");
+          const lose = gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();
+        } catch (e) { }
+      })();
+
       const canvas = document.querySelector("#unity-canvas");
       const loader = document.querySelector("#loader");
       const fill = document.querySelector("#fill");

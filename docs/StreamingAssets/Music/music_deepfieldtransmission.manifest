@@ -1,0 +1,21 @@
+ManifestFileVersion: 0
+UnityVersion: 7000.0.0a12
+CRC: 2862920663
+Hashes:
+  AssetFileHash:
+    serializedVersion: 2
+    Hash: 9ec376d27e0d20aa1602196db026aefe
+  TypeTreeHash:
+    serializedVersion: 2
+    Hash: a435db7ecc4869de63bf7a5fa3080ff9
+  IncrementalBuildHash:
+    serializedVersion: 2
+    Hash: 71c7cdea054cc1e477527729f93153d5
+HashAppended: 0
+ClassTypes:
+- Class: 83
+  Script: {instanceID: 0}
+SerializeReferenceClassIdentifiers: []
+Assets:
+- Assets/BelowTheSunlitReef/Kits/Music/DeepFieldTransmission.ogg
+Dependencies: []
